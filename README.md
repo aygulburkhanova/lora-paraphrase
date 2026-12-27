@@ -34,3 +34,27 @@ The evaluation:
 - Recall: 0.046349942062572425
 - Precision: 0.45454545454545453
 
+## Model: Qwen2.5-0.5B-Instruct 
+This project uses Qwen2.5-0.5B-Instruct, a small language model (SLM)
+developed by Alibaba Cloud. 
+Before task-specific fine-tuning, the model is evaluated on 2,000
+English sentence pairs from the PAWS-X validation dataset to establish
+a baseline. 
+Each  prompt is the same for each pair:
+```
+ Do these two sentences have the same meaning? Answer only Yes or No.
+
+ Sentence 1: {sentence1}
+ Sentence 2: {sentence2}
+```
+The classification decision is based on the difference between the
+next-token logits for "Yes" and "No".  
+score = logit(Yes) - logit(No)
+
+![Qwen_before_confusion](media/qwen_before_confusion.png)
+
+Validation scores:
+- accuracy: 0.665
+- F1: 0.648
+- recall: 0.716
+- precision: 0.592

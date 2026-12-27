@@ -1,8 +1,8 @@
 from datasets import load_dataset
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, f1_score, recall_score, precision_score
 from plots import save_confusion_plot
+from metrics import evaluate
 
 ds = load_dataset('google-research-datasets/paws-x', 'en')
 
@@ -39,13 +39,6 @@ print(list(y_val[:10]))
 
 
 # evaluation of our prediction
-def evaluate(y_true, y_pred):
-    print('accuracy:', accuracy_score(y_true, y_pred))
-    print('F1: ', f1_score(y_true, y_pred))
-    print('Recall:', recall_score(y_true, y_pred))
-    print('Precision:', precision_score(y_true, y_pred))
-
-
 evaluate(y_val, predictions)
 
 save_confusion_plot(y_val, predictions, 'TF-IDF baseline: 2,000 validation pairs', 'baseline_confusion.png')
